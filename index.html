@@ -376,7 +376,9 @@ function render(){
   if(!CFG.role&&UI.view!=='join'&&UI.view!=='joinSetup')UI.view='join';
   else if(CFG.role==='artist'&&UI.view!=='cal'&&UI.view!=='day'&&UI.view!=='eventForm'&&UI.view!=='leaves'&&UI.view!=='leaveForm'&&UI.view!=='sync')UI.view='cal';
   let html='';
-  if(UI.view==='cal')html=viewCal();
+  if(UI.view==='join')html=viewJoin();
+  else if(UI.view==='joinSetup')html=viewJoinSetup();
+  else if(UI.view==='cal')html=viewCal();
   else if(UI.view==='day')html=viewDay();
   else if(UI.view==='eventForm')html=viewEventForm();
   else if(UI.view==='plan')html=viewPlan();
