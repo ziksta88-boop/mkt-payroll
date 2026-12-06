@@ -115,6 +115,7 @@ pre{background:#f5f2fa;border:1px solid var(--line);border-radius:10px;padding:1
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="МКТ">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
@@ -143,6 +144,8 @@ const SQLTEXT=[
 'alter table tp_sync enable row level security;',
 'create policy "tp_sync_all" on tp_sync',
 '  for all using (true) with check (true);',
+'grant usage on schema public to anon, authenticated;',
+'grant all on table tp_sync to anon, authenticated;',
 'alter publication supabase_realtime add table tp_sync;'].join('\n');
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.artists&&s.productions&&s.events)return s;}catch(e){}return{artists:[],productions:[],events:[],tomb:[]};}
@@ -927,8 +930,8 @@ function viewSync(){
     +'<label class="fl">Имя таблицы</label><input type="text" value="'+esc(CFG.table||'tp_sync')+'" oninput="CFG.table=this.value;saveCfg()">'
     +'<div class="fab" style="margin-top:14px"><button class="btn" onclick="connectSync()">Подключить</button>'+(syncState==='on'?'<button class="btn sec" onclick="disconnectSync()">Отключить</button>':'')+'</div>'
     +'</div>'
-    +'<details open><summary>Как подключить второй телефон</summary>'
-    +'<div class="small muted" style="margin:8px 0">1. В проекте Supabase откройте SQL Editor и выполните скрипт ниже (кнопка «Скопировать SQL»).<br>2. Вставьте адрес проекта и anon-ключ в поля выше (Settings → API).<br>3. На втором телефоне откройте этот же файл и введите те же адрес и ключ — и укажите другое имя.<br>4. Изменения будут появляться у обоих автоматически, у каждого события — подпись автора.</div>'
+    +'<details open><summary>Как раздать доступ и настроить базу</summary>'
+    +'<div class="small muted" style="margin:8px 0">Код и подключение уже вшиты в ссылки-приглашения выше: разошлите артистам артистскую ссылку — они введут только имя и нажмут «Войти». Ссылку для администрации никому не пересылайте.<br><br>Если синхронизация не включается или вы переносите приложение на новую базу:<br>1. В Supabase откройте SQL Editor и выполните скрипт ниже — он создаёт таблицу и выдаёт приложению права (нужно один раз на базу).<br>2. Затем нажмите «Подключить».<br><br>SQL выполняет только администрация — артистам ничего вводить не нужно.</div>'
     +'<pre>'+esc(SQLTEXT)+'</pre>'
     +'<button class="btn sec" onclick="copyText(SQLTEXT)">Скопировать SQL</button>'
     +'</details>'
